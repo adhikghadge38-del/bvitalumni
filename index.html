@@ -63,7 +63,7 @@
         /* Sidebar */
         .sidebar {
             width: 260px;
-            background-color: var(--sidebar-bg);
+            background: linear-gradient(180deg, #1b1b29 0%, #151521 100%);
             display: flex;
             flex-direction: column;
             position: fixed;
@@ -71,54 +71,83 @@
             z-index: 100;
             left: 0;
             transition: .3s;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, .08);
         }
 
         .sidebar-header {
-            padding: 1.5rem;
+            padding: 1.5rem 1.25rem;
             text-align: center;
             border-bottom: 1px dashed rgba(255, 255, 255, .1);
         }
 
+        .sidebar-brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin: 0 auto .65rem;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, .35);
+        }
+
         .sidebar-header h2 {
             color: white;
-            font-size: 1.1rem;
-            line-height: 1.4;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            letter-spacing: .03em;
         }
 
         .sidebar-header p {
             color: var(--sidebar-text);
-            font-size: .8rem;
-            margin-top: .4rem;
+            font-size: .75rem;
+            margin-top: .35rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
         }
 
         .sidebar-menu {
             flex: 1;
-            padding: 1rem 0;
+            padding: 1rem .75rem;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
         }
 
         .menu-item {
-            padding: .75rem 1.5rem;
+            padding: .75rem 1rem;
             display: flex;
             align-items: center;
             color: var(--sidebar-text);
             cursor: pointer;
             transition: .2s;
             font-weight: 500;
-            gap: 1rem;
+            gap: .85rem;
             text-decoration: none;
+            border-radius: 10px;
+            border-left: 3px solid transparent;
         }
 
-        .menu-item:hover,
-        .menu-item.active {
-            background: var(--sidebar-hover);
+        .menu-item:hover {
+            background: rgba(255, 255, 255, .06);
             color: var(--sidebar-active);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(79, 70, 229, .32), rgba(124, 58, 237, .16));
+            color: var(--sidebar-active);
+            border-left-color: #818cf8;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, .2);
         }
 
         .menu-item i {
             width: 20px;
             text-align: center;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
         }
 
         .sidebar-footer {
@@ -137,15 +166,37 @@
         }
 
         .top-header {
-            background: var(--surface);
-            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(8px);
+            padding: .9rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, .02);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .02);
             position: sticky;
             top: 0;
             z-index: 90;
+        }
+
+        .header-refresh-btn {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .header-refresh-btn:hover {
+            background: #e0e7ff;
+            color: var(--primary);
+            border-color: #c7d2fe;
         }
 
         .mobile-toggle {
@@ -288,29 +339,167 @@
             background: #47be7d;
         }
 
+        .btn-warning {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
         .btn-sm {
             padding: .4rem .8rem;
             font-size: .8rem;
             border-radius: 6px;
         }
 
+        .btn-logout {
+            width: 100%;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 10px;
+            padding: .75rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, .28);
+            transition: all .2s ease;
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 6px 18px rgba(239, 68, 68, .42);
+            transform: translateY(-1px);
+        }
+
+        /* Filter Pills & Toolbars */
+        .table-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .65rem;
+        }
+
+        .filter-pills {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: .3rem;
+            background: #f1f5f9;
+            padding: .25rem;
+            border-radius: 9px;
+        }
+
+        .filter-pill {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: .78rem;
+            font-weight: 600;
+            padding: .38rem .75rem;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .filter-pill:hover {
+            color: #0f172a;
+        }
+
+        .filter-pill.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+        }
+
+        .dept-progress-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, .02);
+        }
+
+        .dept-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .75rem;
+            margin-bottom: .55rem;
+            font-size: .86rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .collapsible-card {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            overflow: hidden;
+        }
+
+        .collapsible-head {
+            padding: .85rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .75rem;
+            cursor: pointer;
+        }
+
+        .gift-summary-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .gift-summary-pill {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: .5rem .85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .82rem;
+            font-weight: 600;
+            color: #1e293b;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .03);
+        }
+
+        .gift-branch-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
         /* Stats */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 1.25rem;
             margin-bottom: 1.5rem;
         }
 
         .stat-card {
             background: var(--surface);
-            padding: 1.5rem;
-            border-radius: 12px;
+            padding: 1.35rem 1.4rem;
+            border-radius: 14px;
             border: 1px solid var(--border);
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.15rem;
             border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, .03);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, .06);
         }
 
         .stat-card.success {
@@ -321,38 +510,408 @@
             border-left-color: var(--info);
         }
 
+        .stat-card.warning {
+            border-left-color: #f59e0b;
+        }
+
         .stat-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(79, 70, 229, .1);
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, .14), rgba(124, 58, 237, .08));
             color: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
         }
 
         .stat-card.success .stat-icon {
-            background: rgba(80, 205, 137, .1);
-            color: var(--success);
+            background: linear-gradient(135deg, rgba(16, 185, 129, .16), rgba(80, 205, 137, .08));
+            color: #10b981;
         }
 
         .stat-card.info .stat-icon {
-            background: rgba(0, 158, 247, .1);
+            background: linear-gradient(135deg, rgba(0, 158, 247, .16), rgba(56, 189, 248, .08));
             color: var(--info);
         }
 
+        .stat-card.warning .stat-icon {
+            background: linear-gradient(135deg, rgba(245, 158, 11, .16), rgba(251, 191, 36, .08));
+            color: #d97706;
+        }
+
+        .stat-details {
+            min-width: 0;
+            flex: 1;
+        }
+
         .stat-details h3 {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 700;
-            margin-bottom: .2rem;
+            line-height: 1.15;
+            margin-bottom: .25rem;
+            color: var(--text-main);
         }
 
         .stat-details p {
-            color: var(--text-muted);
-            font-size: .9rem;
+            color: #64748b;
+            font-size: .85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stat-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            margin-top: .35rem;
+            font-size: .72rem;
+            font-weight: 600;
+            padding: .15rem .5rem;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .stat-card.success .stat-meta {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .stat-card.info .stat-meta {
+            background: #eff6ff;
+            color: #0284c7;
+        }
+
+        .stat-card.warning .stat-meta {
+            background: #fffbeb;
+            color: #b45309;
+        }
+
+        /* Admin Header & Upgraded Dashboard */
+        .admin-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .admin-hero-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: .25rem;
+        }
+
+        .admin-hero-sub {
+            font-size: .875rem;
+            color: #64748b;
+        }
+
+        .admin-hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .hero-pill {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            padding: .4rem .8rem;
+            border-radius: 8px;
+            font-size: .8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            white-space: nowrap;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, .5);
+            animation: livePulse 2s infinite;
+        }
+
+        @keyframes livePulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+            }
+            70% {
+                box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+            }
+        }
+
+        .dashboard-split {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .branch-progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+            gap: .85rem;
+        }
+
+        .branch-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: .85rem 1rem;
+            transition: .2s;
+        }
+
+        .branch-card:hover {
+            background: #ffffff;
+            border-color: #c7d2fe;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, .06);
+        }
+
+        .branch-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: .5rem;
+        }
+
+        .branch-name {
+            font-size: .84rem;
+            font-weight: 700;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .branch-pct {
+            font-size: .72rem;
+            font-weight: 700;
+            padding: .15rem .45rem;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .branch-counts {
+            font-size: .82rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: .45rem;
+        }
+
+        .branch-counts span {
+            color: #94a3b8;
             font-weight: 500;
+            font-size: .76rem;
+        }
+
+        .branch-progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .branch-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width .5s ease;
+        }
+
+        .donut-summary-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .donut-box {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            flex-shrink: 0;
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .donut-center strong {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .donut-center small {
+            font-size: .68rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: .15rem;
+        }
+
+        .donut-legend {
+            display: flex;
+            flex-direction: column;
+            gap: .45rem;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .legend-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .82rem;
+            color: #475569;
+        }
+
+        .legend-label {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            font-weight: 500;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .checkin-list {
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
+        }
+
+        .checkin-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .65rem .75rem;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+            transition: .15s;
+        }
+
+        .checkin-item:hover {
+            background: #ffffff;
+            border-color: #dbeafe;
+        }
+
+        .checkin-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-weight: 700;
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .checkin-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .checkin-name {
+            font-size: .85rem;
+            font-weight: 600;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .checkin-sub {
+            font-size: .74rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .checkin-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .checkin-entry {
+            font-size: .74rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: #eef2ff;
+            padding: .15rem .45rem;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .checkin-time {
+            font-size: .7rem;
+            color: #94a3b8;
+            margin-top: .15rem;
+        }
+
+        .qr-frame {
+            display: inline-block;
+            padding: .75rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            border: 1px solid #c7d2fe;
+            margin-bottom: 1rem;
+        }
+
+        .qr-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .5rem;
+        }
+
+        .export-actions {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+        }
+
+        @media(max-width:1100px) {
+            .dashboard-split {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Table */
@@ -647,6 +1206,20 @@
                 gap: 1rem;
             }
 
+            .admin-hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-bottom: 1rem;
+            }
+
+            .admin-hero-title {
+                font-size: 1.3rem;
+            }
+
+            .branch-progress-grid {
+                grid-template-columns: 1fr;
+            }
+
             .toast {
                 left: 1rem;
                 right: 1rem;
@@ -751,6 +1324,14 @@
 
             .lookup-row .btn {
                 width: 100%;
+            }
+
+            .table-toolbar {
+                width: 100%;
+            }
+
+            .table-toolbar .form-control {
+                max-width: 100% !important;
             }
         }
 
@@ -1212,14 +1793,13 @@
         <!-- Sidebar -->
         <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
+                <div class="sidebar-brand-icon"><i class="fas fa-graduation-cap"></i></div>
                 <h2>ALUMNI MEET<br>2026</h2>
                 <p id="sidebarRoleLabel">PORTAL</p>
             </div>
             <div class="sidebar-menu" id="sidebarMenu"></div>
             <div class="sidebar-footer">
-                <button class="btn"
-                    style="width:100%;background:transparent;border:1px solid rgba(255,255,255,.2);color:white;"
-                    onclick="logout()">
+                <button class="btn btn-logout" onclick="logout()">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </button>
             </div>
@@ -1232,6 +1812,7 @@
                 <div class="header-title" style="flex:1; text-align:center; font-weight:600; font-size:1rem;">BHARATI VIDYAPEETH INSTITUTE OF
                     TECHNOLOGY NAVI MUMBAI ALUMNI MEET 2026</div>
                 <div class="user-info">
+                    <button class="header-refresh-btn" onclick="refreshDashboardManual(this)" title="Refresh Dashboard"><i class="fas fa-sync-alt"></i></button>
                     <span id="topUsername" style="color:var(--text-muted); font-size:.9rem;"></span>
                     <div class="user-avatar" id="topAvatar">A</div>
                 </div>
@@ -1241,20 +1822,32 @@
 
                 <!-- ADMIN DASHBOARD -->
                 <div id="view-admin-dashboard" class="view-section">
-                    <h2 style="margin-bottom:1.5rem;">Admin Overview</h2>
+                    <div class="admin-hero">
+                        <div>
+                            <div class="admin-hero-title">Admin Overview</div>
+                            <div class="admin-hero-sub">Alumni attendance, branch breakdown &amp; kiosk controls</div>
+                        </div>
+                        <div class="admin-hero-pills">
+                            <span class="hero-pill"><span class="live-dot"></span> Live · <span id="hero-date-label">Today</span></span>
+                            <span class="hero-pill"><span id="hero-turnout-pct">0%</span> Turnout</span>
+                        </div>
+                    </div>
+
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-icon"><i class="fas fa-users"></i></div>
                             <div class="stat-details">
                                 <h3 id="ad-total">0</h3>
                                 <p>Total Registered</p>
+                                <span class="stat-meta"><i class="fas fa-database"></i> Alumni Directory</span>
                             </div>
                         </div>
                         <div class="stat-card success">
                             <div class="stat-icon"><i class="fas fa-user-check"></i></div>
                             <div class="stat-details">
                                 <h3 id="ad-attended">0</h3>
-                                <p>Attended</p>
+                                <p>Checked-In</p>
+                                <span class="stat-meta" id="ad-attended-pct">0% turnout</span>
                             </div>
                         </div>
                         <div class="stat-card info">
@@ -1262,43 +1855,105 @@
                             <div class="stat-details">
                                 <h3 id="ad-gifts">0</h3>
                                 <p>Gifts Given</p>
+                                <span class="stat-meta" id="ad-gifts-pct">0% of attended</span>
                             </div>
                         </div>
-                        <div class="stat-card" style="grid-column: 1 / -1; background: #f8fafc; border: 1px solid #e2e8f0; height: auto;">
-                            <div style="padding: 1rem; width: 100%;">
-                                <h4 style="margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
-                                    Branch Attendance (Attended / Registered)</h4>
-                                <div id="dept-stats-container" style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-                                    <!-- Dynamic content here -->
-                                </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                            <div class="stat-details">
+                                <h3 id="ad-pending-gifts">0</h3>
+                                <p>Pending Gifts</p>
+                                <span class="stat-meta" id="ad-verified-meta">0 dept verified</span>
                             </div>
                         </div>
                     </div>
-                    <div class="form-grid">
-                        <div class="card">
+
+                    <div class="dashboard-split">
+                        <div class="card" style="margin-bottom:0;">
                             <div class="card-header">
-                                <h3 class="card-title">Entry Kiosk QR Code</h3>
+                                <h3 class="card-title"><i class="fas fa-layer-group" style="color:var(--primary);"></i> &nbsp;Branch Attendance</h3>
+                                <span style="font-size:.78rem; color:#64748b; font-weight:600;">Attended / Registered</span>
                             </div>
-                            <div style="text-align:center;">
-                                <p style="color:var(--text-muted); font-size:.875rem; margin-bottom:1rem;">Students scan
-                                    this QR to mark attendance.</p>
-                                <img id="adminQrCode" class="qr-img" src="" alt="QR Code">
-                                <br><br>
-                                <a id="qrDownloadBtn" href="#" download="Alumni_Entry_QR.png"
-                                    class="btn btn-secondary btn-sm">Download QR</a>
+                            <div id="dept-stats-container" class="branch-progress-grid">
+                                <!-- Dynamic branch progress cards -->
+                            </div>
+                            <div class="donut-summary-wrap">
+                                <div class="donut-box">
+                                    <svg id="turnoutDonutSvg" viewBox="0 0 120 120" width="112" height="112" style="transform:rotate(-90deg);">
+                                        <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" stroke-width="12"></circle>
+                                        <circle id="donutAttendedArc" cx="60" cy="60" r="46" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03" style="transition: stroke-dashoffset .6s ease;"></circle>
+                                    </svg>
+                                    <div class="donut-center">
+                                        <strong id="donutCenterPct">0%</strong>
+                                        <small>Turnout</small>
+                                    </div>
+                                </div>
+                                <div class="donut-legend">
+                                    <div class="legend-row">
+                                        <span class="legend-label"><span class="legend-dot" style="background:#10b981;"></span> Checked-In</span>
+                                        <strong id="donutAttendedVal">0</strong>
+                                    </div>
+                                    <div class="legend-row">
+                                        <span class="legend-label"><span class="legend-dot" style="background:#e2e8f0;"></span> Not Checked-In</span>
+                                        <strong id="donutPendingVal">0</strong>
+                                    </div>
+                                    <div class="legend-row">
+                                        <span class="legend-label"><span class="legend-dot" style="background:#009ef7;"></span> Gifts Distributed</span>
+                                        <strong id="donutGiftVal">0</strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="card">
+
+                        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column;">
                             <div class="card-header">
-                                <h3 class="card-title">Export Data</h3>
+                                <h3 class="card-title"><i class="fas fa-bolt" style="color:#f59e0b;"></i> &nbsp;Recent Check-ins</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="navigateTo('all-students')">View All</button>
                             </div>
-                            <p style="color:var(--text-muted); font-size:.875rem; margin-bottom:1rem;">Download complete
-                                attendance & gift records as CSV.</p>
-                            <button class="btn" style="margin-bottom: 0.75rem;" onclick="exportCSV()"><i class="fas fa-file-export"></i> Export to
-                                CSV</button>
-                            <button class="btn btn-secondary" style="width: 100%; border-color: var(--primary); color: var(--primary); background: white;" onclick="downloadAllStudentPDFs()">
-                                <i class="fas fa-file-pdf"></i> Download All Form PDFs
-                            </button>
+                            <div id="recentCheckinsList" class="checkin-list" style="flex:1;">
+                                <p style="color:#94a3b8; font-size:.85rem; text-align:center; padding:1.5rem 0;">No check-ins recorded yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-qrcode" style="color:var(--primary);"></i> &nbsp;Entry Kiosk QR Code</h3>
+                            </div>
+                            <div style="text-align:center;">
+                                <p style="color:#64748b; font-size:.875rem; margin-bottom:1rem;">Students scan
+                                    this QR to mark attendance &amp; submit feedback.</p>
+                                <div class="qr-frame">
+                                    <img id="adminQrCode" class="qr-img" src="" alt="QR Code" style="border:none;">
+                                </div>
+                                <div class="qr-actions">
+                                    <a id="qrDownloadBtn" href="#" download="Alumni_Entry_QR.png"
+                                        onclick="downloadQrImage(event)" class="btn btn-sm"><i class="fas fa-download"></i> Download QR</a>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="copyEntryLink()">
+                                        <i class="fas fa-copy"></i> Copy Link
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="printQrPoster()">
+                                        <i class="fas fa-print"></i> Print Poster
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fas fa-file-download" style="color:var(--info);"></i> &nbsp;Export &amp; Quick Actions</h3>
+                            </div>
+                            <p style="color:#64748b; font-size:.875rem; margin-bottom:1.1rem;">Download complete
+                                attendance &amp; gift records or add an alumnus directly.</p>
+                            <div class="export-actions">
+                                <button class="btn" style="width:100%;" onclick="exportCSV()"><i class="fas fa-file-export"></i> Export to CSV</button>
+                                <button class="btn btn-secondary" style="width:100%; border-color: var(--primary); color: var(--primary); background: white;" onclick="downloadAllStudentPDFs()">
+                                    <i class="fas fa-file-pdf"></i> Download All Form PDFs
+                                </button>
+                                <button class="btn btn-success" style="width:100%;" onclick="navigateTo('register')">
+                                    <i class="fas fa-user-plus"></i> Register New Alumnus
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1434,13 +2089,40 @@
 
                 <!-- DEPARTMENT VERIFY VIEW -->
                 <div id="view-dept-verify" class="view-section">
-                    <h2 style="margin-bottom:1.5rem;">Department Verification (<span id="deptBranchTitle"></span>)</h2>
+                    <div class="admin-hero">
+                        <div>
+                            <div class="admin-hero-title">Department Verification</div>
+                            <div class="admin-hero-sub">Branch: <strong id="deptBranchTitle" style="color:#0f172a;">—</strong> · Verify alumni check-ins &amp; branch details</div>
+                        </div>
+                        <div class="admin-hero-pills">
+                            <span class="hero-pill"><span class="live-dot"></span> Live Desk</span>
+                            <span class="hero-pill"><span id="dept-verify-pct">0%</span> Verified</span>
+                        </div>
+                    </div>
+
                     <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-details">
+                                <h3 id="dept-registered">0</h3>
+                                <p>Branch Registered</p>
+                                <span class="stat-meta"><i class="fas fa-database"></i> Directory Total</span>
+                            </div>
+                        </div>
                         <div class="stat-card info">
+                            <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                            <div class="stat-details">
+                                <h3 id="dept-attended">0</h3>
+                                <p>Checked-In</p>
+                                <span class="stat-meta" id="dept-turnout-meta">0% turnout</span>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
                             <div class="stat-icon"><i class="fas fa-clock"></i></div>
                             <div class="stat-details">
                                 <h3 id="dept-pending">0</h3>
                                 <p>Pending Verification</p>
+                                <span class="stat-meta">Awaiting desk check</span>
                             </div>
                         </div>
                         <div class="stat-card success">
@@ -1448,22 +2130,40 @@
                             <div class="stat-details">
                                 <h3 id="dept-verified">0</h3>
                                 <p>Verified Successfully</p>
+                                <span class="stat-meta" id="dept-verified-meta">0% completed</span>
                             </div>
                         </div>
                     </div>
-                    <div class="card" style="margin-bottom:1.5rem; background: #fffbeb; border: 1px solid #fde68a;">
-                        <div class="card-header" style="background:transparent; border:none; padding-bottom:0.5rem;">
-                            <h3 class="card-title" style="color: #92400e;"><i class="fas fa-exclamation-triangle"></i>
-                                Branch Correction</h3>
+
+                    <div class="dept-progress-card">
+                        <div class="dept-progress-top">
+                            <span><i class="fas fa-tasks" style="color:var(--primary);"></i> &nbsp;Verification Progress</span>
+                            <span id="deptProgressLabel" style="color:#475569;">0 / 0 verified (0%)</span>
                         </div>
-                        <div style="padding: 0 1.25rem 1.25rem;">
-                            <p style="font-size:0.85rem; color:#b45309; margin-bottom:1rem;">If a student from another
-                                branch is here, find them by mobile number to correct their branch.</p>
-                            <div style="display:flex; gap:0.5rem;">
+                        <div class="branch-progress-track" style="height:9px;">
+                            <div id="deptProgressBar" class="branch-progress-fill" style="width:0%; background:#10b981;"></div>
+                        </div>
+                    </div>
+
+                    <div class="collapsible-card">
+                        <div class="collapsible-head" onclick="toggleBranchCorrectionBox()">
+                            <div style="display:flex; align-items:center; gap:.6rem;">
+                                <i class="fas fa-exchange-alt" style="color:#d97706;"></i>
+                                <div>
+                                    <div style="font-weight:700; font-size:.9rem; color:#92400e;">Branch Correction</div>
+                                    <div style="font-size:.78rem; color:#b45309;">Student registered under a different branch? Move them here.</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm" id="branchCorrectionToggleBtn" style="border-color:#fcd34d; color:#92400e; background:#fff;">
+                                <i class="fas fa-chevron-down"></i> Open
+                            </button>
+                        </div>
+                        <div id="branchCorrectionBody" style="display:none; padding: 0 1.25rem 1.25rem; border-top:1px dashed #fde68a;">
+                            <div class="lookup-row" style="margin-top:1rem;">
                                 <input type="tel" id="deptCorrectionMobile" class="form-control"
-                                    placeholder="Enter student mobile number" maxlength="10">
-                                <button class="btn" style="background:#f59e0b;" onclick="findStudentForCorrection()"><i
-                                        class="fas fa-search"></i> Find</button>
+                                    placeholder="Enter 10-digit student mobile number" maxlength="10" inputmode="numeric" style="flex:1;">
+                                <button class="btn btn-warning" onclick="findStudentForCorrection()"><i
+                                        class="fas fa-search"></i> Find Student</button>
                             </div>
                             <div id="correctionResult" style="margin-top:1rem; display:none;">
                                 <!-- Result shown here -->
@@ -1473,11 +2173,17 @@
 
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title"><i class="fas fa-users" style="color:var(--primary);"></i> Students
-                                Registered</h3>
-                            <input type="text" id="deptSearch" class="form-control"
-                                placeholder="🔍 Search Name/Mobile..." style="max-width:250px;"
-                                oninput="filterDeptTable()">
+                            <h3 class="card-title"><i class="fas fa-users" style="color:var(--primary);"></i> &nbsp;Checked-In Students</h3>
+                            <div class="table-toolbar">
+                                <div class="filter-pills">
+                                    <button type="button" class="filter-pill active" onclick="setDeptFilter('all', this)">All</button>
+                                    <button type="button" class="filter-pill" onclick="setDeptFilter('pending', this)">Pending</button>
+                                    <button type="button" class="filter-pill" onclick="setDeptFilter('verified', this)">Verified</button>
+                                </div>
+                                <input type="text" id="deptSearch" class="form-control"
+                                    placeholder="Search Name / Mobile / Entry..." style="max-width:230px;"
+                                    oninput="filterDeptTable()">
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table>
@@ -1496,48 +2202,86 @@
                         </div>
                         <div id="deptEmptyMsg"
                             style="text-align:center; padding:2rem; color:var(--text-muted); display:none;">No students
-                            from this department have entered yet.</div>
+                            match this filter yet.</div>
                     </div>
                 </div>
 
                 <!-- CLERK VIEW -->
                 <div id="view-clerk-attendees" class="view-section">
-                    <h2 style="margin-bottom:1.5rem;">Entry &amp; Gift Verification</h2>
+                    <div class="admin-hero">
+                        <div>
+                            <div class="admin-hero-title">Entry &amp; Gift Desk</div>
+                            <div class="admin-hero-sub">Manual check-in fallback &amp; verified alumni gift distribution</div>
+                        </div>
+                        <div class="admin-hero-pills">
+                            <span class="hero-pill"><span class="live-dot"></span> Live Counter</span>
+                            <span class="hero-pill"><span id="cl-gift-pct">0%</span> Gifts Given</span>
+                        </div>
+                    </div>
+
                     <div class="stats-grid">
-                        <div class="stat-card success">
-                            <div class="stat-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="stat-card info">
+                            <div class="stat-icon"><i class="fas fa-user-check"></i></div>
                             <div class="stat-details">
                                 <h3 id="cl-attended">0</h3>
-                                <p>Entered Today</p>
+                                <p>Verified &amp; Ready</p>
+                                <span class="stat-meta">Approved by Dept</span>
                             </div>
                         </div>
-                        <div class="stat-card info">
+                        <div class="stat-card success">
                             <div class="stat-icon"><i class="fas fa-gift"></i></div>
                             <div class="stat-details">
                                 <h3 id="cl-gifts">0</h3>
                                 <p>Gifts Distributed</p>
+                                <span class="stat-meta" id="cl-gift-meta">0% of ready</span>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                            <div class="stat-details">
+                                <h3 id="cl-pending-gifts">0</h3>
+                                <p>Pending Gifts</p>
+                                <span class="stat-meta">Ready for handout</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                            <div class="stat-details">
+                                <h3 id="cl-waiting-dept">0</h3>
+                                <p>Waiting at Dept</p>
+                                <span class="stat-meta">Not yet verified</span>
                             </div>
                         </div>
                     </div>
-                    <div class="card" style="background:#f8faff; border-color:#d1e9ff;">
+
+                    <div class="card" style="background:#f8faff; border-color:#dbeafe;">
                         <form onsubmit="handleClerkManualEntry(event)"
                             style="display:flex; gap:1rem; align-items:flex-end; flex-wrap:wrap;">
-                            <div class="form-group" style="flex:1; min-width:250px; margin:0;">
-                                <label>Manual Entry (Type mobile if QR fails)</label>
+                            <div class="form-group" style="flex:1; min-width:230px; margin:0;">
+                                <label><i class="fas fa-keyboard" style="color:var(--primary);"></i> &nbsp;Manual Entry Fallback (If student cannot scan QR)</label>
                                 <input type="tel" id="clerkManualMobile" class="form-control"
-                                    placeholder="Enter Mobile Number" maxlength="10" inputmode="numeric" required>
+                                    placeholder="Enter 10-digit Mobile Number" maxlength="10" inputmode="numeric" required>
                             </div>
-                            <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Mark
-                                Entry</button>
+                            <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Mark Entry</button>
                         </form>
                     </div>
+
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title"><i class="fas fa-clock" style="color:var(--success);"></i> Live Entry
-                                List</h3>
-                            <input type="text" id="clerkSearch" class="form-control"
-                                placeholder="🔍 Search Entry No / Name..." style="max-width:250px;"
-                                oninput="filterClerkTable()">
+                            <h3 class="card-title"><i class="fas fa-clock" style="color:var(--success);"></i> &nbsp;Verified Gift Queue</h3>
+                            <div class="table-toolbar">
+                                <div class="filter-pills">
+                                    <button type="button" class="filter-pill active" onclick="setClerkFilter('all', this)">All</button>
+                                    <button type="button" class="filter-pill" onclick="setClerkFilter('pending', this)">Gift Pending</button>
+                                    <button type="button" class="filter-pill" onclick="setClerkFilter('given', this)">Distributed</button>
+                                </div>
+                                <select id="clerkBranchFilter" class="form-control" style="max-width:170px; padding:.45rem .7rem; font-size:.85rem;" onchange="filterClerkTable()">
+                                    <option value="">All Branches</option>
+                                </select>
+                                <input type="text" id="clerkSearch" class="form-control"
+                                    placeholder="Search Entry No / Name..." style="max-width:210px;"
+                                    oninput="filterClerkTable()">
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table>
@@ -1548,29 +2292,35 @@
                                         <th>Mobile</th>
                                         <th>Branch</th>
                                         <th>Time</th>
-                                        <th>Gift Action</th>
+                                        <th style="text-align:center;">Gift Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="clerkTableBody"></tbody>
                             </table>
                         </div>
                         <div id="clerkEmptyMsg"
-                            style="text-align:center; padding:2rem; color:var(--text-muted); display:none;">No students
-                            have entered yet.</div>
+                            style="text-align:center; padding:2rem; color:var(--text-muted); display:none;">No matching verified students yet.</div>
                     </div>
                 </div>
 
                 <!-- CLERK GIFT RECORDS VIEW -->
                 <div id="view-clerk-gift-list" class="view-section">
-                    <div class="card">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fas fa-gift" style="color:#d946ef;"></i> Gift Distribution
-                                Records</h3>
-                            <div class="badge badge-info" id="totalGiftsBadge">Gifts: 0</div>
+                    <div class="admin-hero">
+                        <div>
+                            <div class="admin-hero-title">Gift Distribution Records</div>
+                            <div class="admin-hero-sub">Branch-wise log of all distributed alumni gifts</div>
                         </div>
-                        <div id="clerkGiftListContainer" style="padding:1rem;">
-                            <!-- Grouped tables will appear here -->
+                        <div class="admin-hero-pills">
+                            <span class="hero-pill" id="totalGiftsBadge">Total Gifts: 0</span>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="exportGiftCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+                            <button type="button" class="btn btn-sm" onclick="printGiftList()"><i class="fas fa-print"></i> Print List</button>
                         </div>
+                    </div>
+
+                    <div id="clerkGiftSummary" class="gift-summary-pills"></div>
+
+                    <div id="clerkGiftListContainer">
+                        <!-- Grouped cards will appear here -->
                     </div>
                 </div>
 
@@ -1877,36 +2627,50 @@
             const gifted = alumniList.filter(a => a.attended && a.giftGiven && a.departmentVerified);
             document.getElementById('totalGiftsBadge').innerText = `Total Gifts: ${gifted.length}`;
 
+            const summaryEl = document.getElementById('clerkGiftSummary');
             const container = document.getElementById('clerkGiftListContainer');
             container.innerHTML = '';
+            if (summaryEl) summaryEl.innerHTML = '';
 
             if (gifted.length === 0) {
-                container.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--text-muted);">No gift records found yet.</div>';
+                container.innerHTML = '<div class="card" style="text-align:center; padding:2.5rem; color:var(--text-muted);">No gift records found yet.</div>';
                 return;
             }
 
-            // Group by course
+            // Group by normalized branch
             const groups = {};
             gifted.forEach(a => {
-                const branch = a.course || 'Other';
+                const branch = normalizeCourseName(a.course) || 'Other';
                 if (!groups[branch]) groups[branch] = [];
                 groups[branch].push(a);
             });
 
-            // Render each group
-            Object.keys(groups).sort().forEach(branch => {
+            const sortedBranches = Object.keys(groups).sort();
+
+            if (summaryEl) {
+                summaryEl.innerHTML = sortedBranches.map(branch => {
+                    const short = branch.replace(/^.+\((.+)\)$/, '$1');
+                    return `<span class="gift-summary-pill"><span style="color:var(--primary);">${short}</span> <span>${groups[branch].length}</span></span>`;
+                }).join('');
+            }
+
+            // Render each group inside a clean card
+            sortedBranches.forEach(branch => {
                 const list = groups[branch];
                 const section = document.createElement('div');
-                section.style.marginBottom = '2rem';
+                section.className = 'gift-branch-card';
                 section.innerHTML = `
-                    <h4 style="margin-bottom:0.75rem; color:var(--primary); border-left:4px solid var(--primary); padding-left:10px;">
-                        ${branch} <small style="font-weight:normal; color:var(--text-muted); margin-left:10px;">(${list.length} Students)</small>
-                    </h4>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:0.85rem; padding-bottom:.6rem; border-bottom:1px solid #f1f5f9;">
+                        <h4 style="color:#0f172a; font-size:1rem; margin:0;">
+                            <span style="display:inline-block; width:4px; height:16px; background:var(--primary); border-radius:4px; vertical-align:middle; margin-right:8px;"></span>${branch}
+                        </h4>
+                        <span class="badge badge-info">${list.length} ${list.length === 1 ? 'Student' : 'Students'}</span>
+                    </div>
                     <div class="table-responsive">
                         <table style="font-size:0.85rem;">
                             <thead>
                                 <tr style="background:#f8fafc;">
-                                    <th style="width:100px;">Entry No</th>
+                                    <th style="width:105px;">Entry No</th>
                                     <th>Student Name</th>
                                     <th>Mobile</th>
                                     <th>Entry Time</th>
@@ -1916,11 +2680,11 @@
                             <tbody>
                                 ${list.map(s => `
                                     <tr>
-                                        <td><b>${s.entryNo || '—'}</b></td>
-                                        <td>${s.name}</td>
+                                        <td><span class="checkin-entry">${s.entryNo || '—'}</span></td>
+                                        <td style="font-weight:600;">${s.name}</td>
                                         <td>${s.mobile}</td>
-                                        <td style="color:var(--text-muted);">${s.entryTime || '—'}</td>
-                                        <td style="color:var(--success); font-weight:600;">${s.giftTime || '—'}</td>
+                                        <td style="color:#64748b;">${s.entryTime || '—'}</td>
+                                        <td style="color:#059669; font-weight:600;">${s.giftTime || '—'}</td>
                                     </tr>
                                 `).join('')}
                             </tbody>
@@ -1929,6 +2693,60 @@
                 `;
                 container.appendChild(section);
             });
+        }
+
+        function exportGiftCSV() {
+            const gifted = alumniList.filter(a => a.attended && a.giftGiven && a.departmentVerified);
+            if (gifted.length === 0) { showToast('No gift records to export', 'info'); return; }
+            const sf = v => `"${String(v || '').replace(/"/g, '""')}"`;
+            let csv = 'EntryNo,Name,Mobile,Branch,EntryTime,GiftTime\n';
+            gifted.forEach(a => {
+                csv += [sf(a.entryNo), sf(a.name), sf(a.mobile), sf(normalizeCourseName(a.course) || a.course), sf(a.entryTime), sf(a.giftTime)].join(',') + '\n';
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Alumni_Gift_Distribution.csv';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Gift CSV exported!', 'success');
+        }
+
+        function printGiftList() {
+            const gifted = alumniList.filter(a => a.attended && a.giftGiven && a.departmentVerified);
+            if (gifted.length === 0) { showToast('No gift records to print', 'info'); return; }
+            const win = window.open('', '_blank', 'width=850,height=700');
+            if (!win) { showToast('Please allow popups to print', 'error'); return; }
+            const rows = gifted.map((s, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><b>${s.entryNo || '—'}</b></td>
+                    <td>${s.name || ''}</td>
+                    <td>${s.mobile || ''}</td>
+                    <td>${normalizeCourseName(s.course) || s.course || ''}</td>
+                    <td>${s.giftTime || '—'}</td>
+                </tr>
+            `).join('');
+            win.document.write(`
+                <!DOCTYPE html><html><head><title>Gift Distribution Records</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
+                    h2 { margin: 0 0 4px; } p { margin: 0 0 16px; color: #475569; font-size: 13px; }
+                    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+                    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+                    th { background: #f1f5f9; }
+                </style></head><body>
+                <h2>Bharati Vidyapeeth Alumni Meet 2026 - Gift Distribution Records</h2>
+                <p>Total Gifts Distributed: ${gifted.length}</p>
+                <table><thead><tr><th>#</th><th>Entry No</th><th>Name</th><th>Mobile</th><th>Branch</th><th>Gift Time</th></tr></thead>
+                <tbody>${rows}</tbody></table>
+                <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
+                </body></html>
+            `);
+            win.document.close();
         }
 
         function refreshActiveView() {
@@ -2484,32 +3302,225 @@
 
         // ========== RENDER FUNCTIONS ==========
 
-        function renderAdminDashboard() {
-            document.getElementById('ad-total').innerText = alumniList.length;
-            document.getElementById('ad-attended').innerText = alumniList.filter(a => a.attended).length;
-            document.getElementById('ad-gifts').innerText = alumniList.filter(a => a.giftGiven).length;
+        function refreshDashboardManual(btn) {
+            const icon = btn ? btn.querySelector('i') : null;
+            if (icon) icon.classList.add('fa-spin');
+            refreshActiveView();
+            setTimeout(() => {
+                if (icon) icon.classList.remove('fa-spin');
+                showToast('Dashboard refreshed', 'info');
+            }, 450);
+        }
 
-            // Department-wise stats
+        function getEntryKioskUrl() {
+            return window.location.href.split('?')[0] + '?page=entry';
+        }
+
+        function copyEntryLink() {
+            const url = getEntryKioskUrl();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url)
+                    .then(() => showToast('Entry link copied!', 'success'))
+                    .catch(() => showToast('Copy failed. Link: ' + url, 'info'));
+            } else {
+                const tmp = document.createElement('input');
+                tmp.value = url;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+                showToast('Entry link copied!', 'success');
+            }
+        }
+
+        async function downloadQrImage(e) {
+            e.preventDefault();
+            const qrUrl = document.getElementById('adminQrCode').src;
+            try {
+                const res = await fetch(qrUrl);
+                if (!res.ok) throw new Error('Fetch failed');
+                const blob = await res.blob();
+                const objUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = objUrl;
+                a.download = 'Alumni_Entry_QR.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(objUrl);
+                showToast('QR Code downloaded!', 'success');
+            } catch (err) {
+                window.open(qrUrl, '_blank');
+            }
+        }
+
+        function printQrPoster() {
+            const qrUrl = document.getElementById('adminQrCode').src;
+            const win = window.open('', '_blank', 'width=700,height=850');
+            if (!win) {
+                showToast('Please allow popups to print QR poster', 'error');
+                return;
+            }
+            win.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Alumni Meet 2026 - Entry Kiosk QR</title>
+                    <style>
+                        body { font-family: 'Inter', Arial, sans-serif; text-align: center; padding: 40px 24px; color: #1e293b; }
+                        .poster { max-width: 520px; margin: 0 auto; border: 3px solid #4f46e5; border-radius: 20px; padding: 36px 28px; }
+                        h1 { font-size: 20px; color: #4f46e5; margin: 0 0 8px; }
+                        h2 { font-size: 26px; margin: 0 0 10px; color: #0f172a; }
+                        p { font-size: 15px; color: #475569; margin: 0 0 24px; }
+                        img { width: 280px; height: 280px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; background: #fff; }
+                        .steps { margin-top: 22px; font-size: 14px; color: #334155; line-height: 1.7; background: #f8fafc; padding: 14px; border-radius: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="poster">
+                        <h1>BHARATI VIDYAPEETH INSTITUTE OF TECHNOLOGY, NAVI MUMBAI</h1>
+                        <h2>ALUMNI MEET 2026</h2>
+                        <p>Scan this QR Code with your mobile phone to mark attendance &amp; submit feedback</p>
+                        <img src="${qrUrl}" alt="Entry QR Code" onload="setTimeout(() => window.print(), 300)">
+                        <div class="steps">
+                            <strong>Quick Steps:</strong><br>
+                            1. Scan QR Code &rarr; 2. Enter 10-digit Mobile No. &rarr; 3. Submit Form &amp; Get Entry No.
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            win.document.close();
+        }
+
+        function renderAdminDashboard() {
+            const total = alumniList.length;
+            const attended = alumniList.filter(a => a.attended).length;
+            const gifts = alumniList.filter(a => a.giftGiven).length;
+            const verified = alumniList.filter(a => a.departmentVerified).length;
+            const pendingGifts = Math.max(0, attended - gifts);
+
+            const turnoutPct = total > 0 ? Math.round((attended / total) * 100) : 0;
+            const giftPct = attended > 0 ? Math.round((gifts / attended) * 100) : 0;
+
+            document.getElementById('ad-total').innerText = total;
+            document.getElementById('ad-attended').innerText = attended;
+            document.getElementById('ad-gifts').innerText = gifts;
+            const pendingEl = document.getElementById('ad-pending-gifts');
+            if (pendingEl) pendingEl.innerText = pendingGifts;
+
+            const attPctEl = document.getElementById('ad-attended-pct');
+            if (attPctEl) attPctEl.innerText = `${turnoutPct}% turnout`;
+            const giftPctEl = document.getElementById('ad-gifts-pct');
+            if (giftPctEl) giftPctEl.innerText = `${giftPct}% of attended`;
+            const verMetaEl = document.getElementById('ad-verified-meta');
+            if (verMetaEl) verMetaEl.innerText = `${verified} dept verified`;
+
+            const heroTurnoutEl = document.getElementById('hero-turnout-pct');
+            if (heroTurnoutEl) heroTurnoutEl.innerText = `${turnoutPct}%`;
+            const heroDateEl = document.getElementById('hero-date-label');
+            if (heroDateEl) {
+                heroDateEl.innerText = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+            }
+
+            // Donut Ring Update
+            const circumference = 2 * Math.PI * 46; // 289.0265
+            const arcEl = document.getElementById('donutAttendedArc');
+            if (arcEl) {
+                const offset = circumference * (1 - turnoutPct / 100);
+                arcEl.style.strokeDasharray = circumference.toFixed(2);
+                arcEl.style.strokeDashoffset = offset.toFixed(2);
+            }
+            const donutPctEl = document.getElementById('donutCenterPct');
+            if (donutPctEl) donutPctEl.innerText = `${turnoutPct}%`;
+            const dAttEl = document.getElementById('donutAttendedVal');
+            if (dAttEl) dAttEl.innerText = attended;
+            const dPendEl = document.getElementById('donutPendingVal');
+            if (dPendEl) dPendEl.innerText = Math.max(0, total - attended);
+            const dGiftEl = document.getElementById('donutGiftVal');
+            if (dGiftEl) dGiftEl.innerText = gifts;
+
+            // Department-wise stats (normalized for clean grouping)
             const stats = {};
             alumniList.forEach(a => {
-                const dept = a.course || 'Other';
+                const dept = normalizeCourseName(a.course) || 'Other';
                 if (!stats[dept]) stats[dept] = { total: 0, attended: 0 };
                 stats[dept].total++;
                 if (a.attended) stats[dept].attended++;
             });
 
+            const palette = [
+                { bar: '#4f46e5', bg: '#eef2ff', text: '#4338ca' },
+                { bar: '#10b981', bg: '#ecfdf5', text: '#047857' },
+                { bar: '#0284c7', bg: '#e0f2fe', text: '#0369a1' },
+                { bar: '#8b5cf6', bg: '#f5f3ff', text: '#6d28d9' },
+                { bar: '#f59e0b', bg: '#fffbeb', text: '#b45309' },
+                { bar: '#ec4899', bg: '#fdf2f8', text: '#be185d' },
+                { bar: '#14b8a6', bg: '#f0fdfa', text: '#0f766e' }
+            ];
+
             const container = document.getElementById('dept-stats-container');
             if (container) {
-                container.innerHTML = Object.keys(stats).sort().map(dept => {
-                    const shortDept = dept.replace(/^.+\((.+)\)$/, '$1'); // Extract abbreviation if exists
-                    const s = stats[dept];
-                    return `
-                        <div style="background: white; padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary);">${shortDept}</span>
-                            <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);">${s.attended} <span style="color:var(--text-muted); font-weight:400; font-size:0.75rem;">/ ${s.total}</span></span>
-                        </div>
-                    `;
-                }).join('');
+                const depts = Object.keys(stats).sort();
+                if (depts.length === 0) {
+                    container.innerHTML = '<p style="color:#94a3b8; font-size:.85rem;">No branch records found yet.</p>';
+                } else {
+                    container.innerHTML = depts.map((dept, idx) => {
+                        const shortDept = dept.replace(/^.+\((.+)\)$/, '$1');
+                        const s = stats[dept];
+                        const pct = s.total > 0 ? Math.round((s.attended / s.total) * 100) : 0;
+                        const c = palette[idx % palette.length];
+                        return `
+                            <div class="branch-card" title="${dept}">
+                                <div class="branch-card-top">
+                                    <span class="branch-name">${shortDept}</span>
+                                    <span class="branch-pct" style="background:${c.bg}; color:${c.text};">${pct}%</span>
+                                </div>
+                                <div class="branch-counts">${s.attended} <span>/ ${s.total} registered</span></div>
+                                <div class="branch-progress-track">
+                                    <div class="branch-progress-fill" style="width:${pct}%; background:${c.bar};"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Recent Check-ins Feed
+            const recentEl = document.getElementById('recentCheckinsList');
+            if (recentEl) {
+                const recent = alumniList
+                    .filter(a => a.attended)
+                    .sort((a, b) => {
+                        const ta = a.registeredAt ? Date.parse(a.registeredAt) : 0;
+                        const tb = b.registeredAt ? Date.parse(b.registeredAt) : 0;
+                        return tb - ta;
+                    })
+                    .slice(0, 6);
+
+                if (recent.length === 0) {
+                    recentEl.innerHTML = '<p style="color:#94a3b8; font-size:.85rem; text-align:center; padding:1.5rem 0;">No check-ins recorded yet.</p>';
+                } else {
+                    recentEl.innerHTML = recent.map(s => {
+                        const initial = (s.name || 'A').trim().charAt(0).toUpperCase();
+                        const branchLabel = (normalizeCourseName(s.course) || s.course || '—').replace(/^.+\((.+)\)$/, '$1');
+                        const entryBadge = s.entryNo || 'Checked-In';
+                        const timeLabel = s.entryTime || '';
+                        return `
+                            <div class="checkin-item">
+                                <div class="checkin-avatar">${initial}</div>
+                                <div class="checkin-info">
+                                    <div class="checkin-name">${s.name || 'Unknown'}</div>
+                                    <div class="checkin-sub">${branchLabel} • ${s.mobile || ''}</div>
+                                </div>
+                                <div class="checkin-right">
+                                    <span class="checkin-entry">${entryBadge}</span>
+                                    <div class="checkin-time">${timeLabel}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
             }
         }
 
@@ -2890,23 +3901,87 @@
             }
         }
 
+        let currentClerkFilter = 'all';
+        let currentDeptFilter = 'all';
+
+        function setClerkFilter(filter, btn) {
+            currentClerkFilter = filter;
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            renderClerkTable();
+        }
+
+        function setDeptFilter(filter, btn) {
+            currentDeptFilter = filter;
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            renderDeptTable();
+        }
+
+        function toggleBranchCorrectionBox() {
+            const body = document.getElementById('branchCorrectionBody');
+            const btn = document.getElementById('branchCorrectionToggleBtn');
+            if (!body || !btn) return;
+            const isOpen = body.style.display === 'block';
+            body.style.display = isOpen ? 'none' : 'block';
+            btn.innerHTML = isOpen ? '<i class="fas fa-chevron-down"></i> Open' : '<i class="fas fa-chevron-up"></i> Close';
+        }
+
         function renderClerkTable() {
             const attendees = alumniList.filter(a => a.attended && a.departmentVerified);
+            const waitingAtDept = alumniList.filter(a => a.attended && !a.departmentVerified).length;
+            const giftsGiven = attendees.filter(a => a.giftGiven).length;
+            const pendingGifts = Math.max(0, attendees.length - giftsGiven);
+            const giftPct = attendees.length > 0 ? Math.round((giftsGiven / attendees.length) * 100) : 0;
+
             document.getElementById('cl-attended').innerText = attendees.length;
-            document.getElementById('cl-gifts').innerText = attendees.filter(a => a.giftGiven).length;
+            document.getElementById('cl-gifts').innerText = giftsGiven;
+            const pendEl = document.getElementById('cl-pending-gifts');
+            if (pendEl) pendEl.innerText = pendingGifts;
+            const waitEl = document.getElementById('cl-waiting-dept');
+            if (waitEl) waitEl.innerText = waitingAtDept;
+            const pctEl = document.getElementById('cl-gift-pct');
+            if (pctEl) pctEl.innerText = `${giftPct}%`;
+            const metaEl = document.getElementById('cl-gift-meta');
+            if (metaEl) metaEl.innerText = `${giftPct}% of ready`;
+
+            // Populate clerk branch dropdown dynamically
+            const branchSelect = document.getElementById('clerkBranchFilter');
+            if (branchSelect) {
+                const prevVal = branchSelect.value;
+                const branches = [...new Set(attendees.map(a => normalizeCourseName(a.course) || a.course).filter(Boolean))].sort();
+                branchSelect.innerHTML = '<option value="">All Branches</option>' +
+                    branches.map(b => `<option value="${b}" ${b === prevVal ? 'selected' : ''}>${b}</option>`).join('');
+            }
 
             const tbody = document.getElementById('clerkTableBody');
             const emptyMsg = document.getElementById('clerkEmptyMsg');
             tbody.innerHTML = '';
-            if (attendees.length === 0) { emptyMsg.style.display = 'block'; return; }
-            emptyMsg.style.display = 'none';
 
             const q = (document.getElementById('clerkSearch')?.value || '').toLowerCase();
-            [...attendees].reverse().forEach(a => {
-                if (q && !([a.name, a.mobile, a.entryNo].some(v => (v || '').toLowerCase().includes(q)))) return;
-                const short = a.course ? a.course.replace(/^.+\((.+)\)$/, '$1') : '—';
+            const branchFilter = branchSelect ? branchSelect.value : '';
+
+            const filtered = [...attendees].reverse().filter(a => {
+                if (currentClerkFilter === 'pending' && a.giftGiven) return false;
+                if (currentClerkFilter === 'given' && !a.giftGiven) return false;
+                const normCourse = normalizeCourseName(a.course) || a.course || '';
+                if (branchFilter && normCourse !== branchFilter) return false;
+                if (q && !([a.name, a.mobile, a.entryNo].some(v => (v || '').toLowerCase().includes(q)))) return false;
+                return true;
+            });
+
+            if (filtered.length === 0) { emptyMsg.style.display = 'block'; return; }
+            emptyMsg.style.display = 'none';
+
+            filtered.forEach(a => {
+                const normCourse = normalizeCourseName(a.course) || a.course || '';
+                const short = normCourse ? normCourse.replace(/^.+\((.+)\)$/, '$1') : '—';
                 const giftBtn = a.giftGiven
-                    ? `<button class="btn btn-success btn-sm" onclick="toggleGift('${a.mobile}')"><i class="fas fa-check-circle"></i> Distributed</button><br><span style="font-size:0.75rem; color:var(--success); margin-top:4px; display:inline-block;">at ${a.giftTime || '--'}</span>`
+                    ? `<button class="btn btn-success btn-sm" onclick="toggleGift('${a.mobile}')"><i class="fas fa-check-circle"></i> Distributed</button><br><span style="font-size:0.75rem; color:#059669; margin-top:4px; display:inline-block;">at ${a.giftTime || '--'}</span>`
                     : `<button class="btn btn-secondary btn-sm" style="border-color:var(--primary);color:var(--primary);" onclick="toggleGift('${a.mobile}')"><i class="fas fa-gift"></i> Give Gift</button>`;
 
                 const verifyStatus = a.departmentVerified
@@ -2916,7 +3991,7 @@
                 const tr = document.createElement('tr');
                 tr.className = 'clerk-row';
                 tr.innerHTML = `
-            <td><span style="font-size:1.1rem;font-weight:800;color:var(--primary);letter-spacing:2px;">${a.entryNo || '--'}</span></td>
+            <td><span class="checkin-entry" style="font-size:0.9rem; letter-spacing:1.5px;">${a.entryNo || '--'}</span></td>
             <td style="font-weight:600;">${a.name}</td>
             <td>${a.mobile}</td>
             <td><span class="badge badge-info">${short}</span></td>
@@ -2933,50 +4008,70 @@
 
         function filterClerkTable() { renderClerkTable(); }
 
+        function isStudentInCurrentDept(a) {
+            const norm = normalizeCourseName(a.course);
+            if (a.course === currentDeptBranch || norm === currentDeptBranch) return true;
+            if (currentDeptBranch === 'Electrical Engineering' && a.course && a.course.toLowerCase().includes('instrumentation')) return true;
+            if (currentDeptBranch === 'Civil Engineering' && a.course && a.course.toLowerCase().includes('chemical')) return true;
+            return false;
+        }
+
         function renderDeptTable() {
             if (!currentDeptBranch) return;
             document.getElementById('deptBranchTitle').innerText = currentDeptBranch;
-            const deptStudents = alumniList.filter(a => {
-                if (!a.attended) return false;
-                if (a.course === currentDeptBranch) return true;
 
-                // Allow Instrumentation students visible in Electrical Engineering
-                if (currentDeptBranch === 'Electrical Engineering') {
-                    if (a.course && a.course.toLowerCase().includes('instrumentation')) return true;
-                }
-
-                // Allow Chemical students visible in Civil Engineering
-                if (currentDeptBranch === 'Civil Engineering') {
-                    if (a.course && a.course.toLowerCase().includes('chemical')) return true;
-                }
-
-                return false;
-            });
+            const branchRegistered = alumniList.filter(isStudentInCurrentDept);
+            const deptStudents = branchRegistered.filter(a => a.attended);
 
             const pending = deptStudents.filter(a => !a.departmentVerified);
             const verified = deptStudents.filter(a => a.departmentVerified);
+            const verifyPct = deptStudents.length > 0 ? Math.round((verified.length / deptStudents.length) * 100) : 0;
+            const turnoutPct = branchRegistered.length > 0 ? Math.round((deptStudents.length / branchRegistered.length) * 100) : 0;
+
+            const regEl = document.getElementById('dept-registered');
+            if (regEl) regEl.innerText = branchRegistered.length;
+            const attEl = document.getElementById('dept-attended');
+            if (attEl) attEl.innerText = deptStudents.length;
+            const turnMetaEl = document.getElementById('dept-turnout-meta');
+            if (turnMetaEl) turnMetaEl.innerText = `${turnoutPct}% turnout`;
 
             document.getElementById('dept-pending').innerText = pending.length;
             document.getElementById('dept-verified').innerText = verified.length;
 
+            const pctEl = document.getElementById('dept-verify-pct');
+            if (pctEl) pctEl.innerText = `${verifyPct}%`;
+            const verMetaEl = document.getElementById('dept-verified-meta');
+            if (verMetaEl) verMetaEl.innerText = `${verifyPct}% completed`;
+            const progBar = document.getElementById('deptProgressBar');
+            if (progBar) progBar.style.width = `${verifyPct}%`;
+            const progLbl = document.getElementById('deptProgressLabel');
+            if (progLbl) progLbl.innerText = `${verified.length} / ${deptStudents.length} verified (${verifyPct}%)`;
+
             const tbody = document.getElementById('deptTableBody');
             const emptyMsg = document.getElementById('deptEmptyMsg');
             tbody.innerHTML = '';
-            if (deptStudents.length === 0) { emptyMsg.style.display = 'block'; return; }
-            emptyMsg.style.display = 'none';
 
             const q = (document.getElementById('deptSearch')?.value || '').toLowerCase();
-            [...deptStudents].reverse().forEach(a => {
-                if (q && !([a.name, a.mobile, a.entryNo].some(v => (v || '').toLowerCase().includes(q)))) return;
+            const filtered = [...deptStudents].reverse().filter(a => {
+                if (currentDeptFilter === 'pending' && a.departmentVerified) return false;
+                if (currentDeptFilter === 'verified' && !a.departmentVerified) return false;
+                if (q && !([a.name, a.mobile, a.entryNo].some(v => (v || '').toLowerCase().includes(q)))) return false;
+                return true;
+            });
 
-                const short = a.course ? a.course.replace(/^.+\((.+)\)$/, '$1') : '—';
+            if (filtered.length === 0) { emptyMsg.style.display = 'block'; return; }
+            emptyMsg.style.display = 'none';
+
+            filtered.forEach(a => {
+                const normCourse = normalizeCourseName(a.course) || a.course || '';
+                const short = normCourse ? normCourse.replace(/^.+\((.+)\)$/, '$1') : '—';
                 const verifyBtn = a.departmentVerified
                     ? `<button class="btn btn-success btn-sm" onclick="unverifyStudentByDept('${a.mobile}')"><i class="fas fa-check-circle"></i> Verified (Undo)</button>`
                     : `<button class="btn btn-warning btn-sm" onclick="verifyStudentByDept('${a.mobile}')"><i class="fas fa-check"></i> Verify</button>`;
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><b style="color:var(--primary);letter-spacing:2px;">${a.entryNo || '--'}</b></td>
+                    <td><span class="checkin-entry" style="font-size:0.9rem; letter-spacing:1.5px;">${a.entryNo || '--'}</span></td>
                     <td style="font-weight:600;">${a.name}</td>
                     <td>${a.mobile}</td>
                     <td><span class="badge badge-info" style="cursor:pointer;" onclick="openBranchModal('${a.mobile}')" title="Click to Change Branch">${short} <i class="fas fa-edit" style="font-size:0.7rem; opacity:0.7;"></i></span></td>
